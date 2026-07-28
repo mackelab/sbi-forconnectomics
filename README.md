@@ -8,7 +8,7 @@ In the paper, we show how to use [simulation-based inference (SBI)](http://simul
 
 The repository is based on a small python package called [`consbi`](consbi/) that allows to simulate different wiring rules in the structural model of the rat barrel cortex. 
 Additionally, it contains jupyter notebooks with [`tutorials`](tutorials/) and code for reproducing the [`figures`](figures/) shown in the paper.
-Binary files with [`data`](data/) and [`results`](results/) for the work presented in the paper are stored using `git-lfs`. 
+Binary files with `data` and `results` for the work presented in the paper are stored in a [Hugging Face dataset](https://huggingface.co/datasets/mackelab/sbi-for-connectomics-data). 
 
 The repository for running SBI including detailed tutorials is located at https://github.com/mackelab/sbi. 
 
@@ -26,11 +26,17 @@ pip install -e .
 ```
 If you then start an `jupyter notebook` server locally you should be able to open and execute all notebooks. 
 
-## Binary files are provided via `git-lfs`
+## Binary files are provided via a Hugging Face dataset
 
-The repository contains a number of large files that are provided via `git-lfs`. 
-See the `git-lfs` documentation for installation and general info, https://git-lfs.com. 
-Once `git-lfs` is installed locally, one can pull the large files contained in the repository just by cloning or pulling it. 
+The `data`, `results`, and `figures` folders are not part of this git repository. They are hosted at
+https://huggingface.co/datasets/mackelab/sbi-for-connectomics-data and can be pulled into the repository root with the [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) CLI:
+
+```shell
+pip install -U huggingface_hub
+hf download mackelab/sbi-for-connectomics-data --repo-type dataset --local-dir .
+```
+
+This downloads the `data/`, `figures/`, and `results/` subfolders directly into the repository, matching the paths expected by the notebooks and code.
 
 
 
